@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ConsulterCaroline — Professional nutrition services in English and French. Book a consultation, ask questions, or get personalized nutrition guidance." />
+  <title>ConsulterCaroline | Nutritionist</title>
+  <style>
+    :root{
+      --bg: #f8f4ef;
+      --bg-2: #fcfaf8;
+      --card: rgba(255,255,255,0.72);
+      --card-solid: #ffffff;
+      --text: #2f2a28;
+      --muted: #6f6764;
+      --primary: #9f7c7a;
+      --primary-dark: #7f5f5e;
+      --accent: #cbb8a9;
+      --gold: #b89a6a;
+      --line: rgba(127,95,94,0.16);
+      --shadow: 0 18px 50px rgba(58, 40, 40, 0.10);
+      --radius: 24px;
+      --radius-sm: 16px;
+      --max: 1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(203,184,169,.38), transparent 30%),
+        radial-gradient(circle at top right, rgba(159,124,122,.18), transparent 28%),
+        linear-gradient(180deg, #fbf8f5 0%, #f7f1eb 100%);
+      min-height:100vh;
+    }
+
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+
+    .wrap{width:min(var(--max), calc(100% - 32px)); margin:0 auto}
+
+    header{
+      position:sticky; top:0; z-index:30;
+      backdrop-filter: blur(18px);
+      background: rgba(251,248,245,0.72);
+      border-bottom:1px solid rgba(127,95,94,0.10);
+    }
+
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 0;
+      gap:16px;
+    }
+
+    .brand{
+      display:flex; flex-direction:column; gap:2px;
+    }
+
+    .brand strong{
+      font-size:1.15rem;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+
+    .brand span{
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .nav-links{
+      display:flex; gap:20px; flex-wrap:wrap; align-items:center;
+      color:var(--muted);
+      font-size:.98rem;
+    }
+
+    .nav-links a:hover{color:var(--primary-dark)}
+    .lang-switch{
+      display:inline-flex; gap:8px;
+      background:rgba(255,255,255,.65);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:4px;
+      box-shadow:0 10px 30px rgba(0,0,0,.04);
+    }
+
+    .lang-switch button{
+      border:0;
+      background:transparent;
+      padding:9px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .lang-switch button.active{
+      background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color:white;
+    }
+
+    .hero{
+      padding:56px 0 26px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:28px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.62);
+      border:1px solid var(--line);
+      color:var(--primary-dark);
+      font-weight:600;
+      margin-bottom:18px;
+    }
+
+    h1{
+      margin:0 0 16px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight:700;
+      font-size: clamp(2.5rem, 5vw, 4.7rem);
+      line-height:1.03;
+      letter-spacing:-.03em;
+    }
+
+    .lead{
+      font-size:1.08rem;
+      color:var(--muted);
+      line-height:1.8;
+      max-width:60ch;
+      margin:0 0 26px;
+    }
+
+    .cta-row{
+      display:flex; gap:14px; flex-wrap:wrap;
+      margin-bottom:22px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:14px 20px;
+      border-radius:999px;
+      border:1px solid transparent;
+      font-weight:700;
+      transition:.2s ease;
+      cursor:pointer;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color:white;
+      box-shadow:0 16px 35px rgba(127,95,94,.22);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.64);
+      border-color:var(--line);
+      color:var(--text);
+    }
+
+    .btn:hover{transform:translateY(-1px)}
+    .meta{
+      display:flex; flex-wrap:wrap; gap:12px;
+      color:var(--muted);
+      font-size:.95rem;
+    }
+
+    .meta span{
+      background:rgba(255,255,255,.55);
+      border:1px solid rgba(127,95,94,.12);
+      padding:10px 14px;
+      border-radius:999px;
+    }
+
+    .hero-card{
+      position:relative;
+      overflow:hidden;
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      border:1px solid rgba(255,255,255,.65);
+      background:linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,.32));
+      min-height:560px;
+    }
+
+    .hero-card img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      min-height:560px;
+      filter:saturate(0.95) contrast(1.02);
+    }
+
+    .hero-overlay{
+      position:absolute; inset:auto 20px 20px 20px;
+      padding:18px 18px 16px;
+      border-radius:22px;
+      background:rgba(255,255,255,.72);
+      backdrop-filter: blur(18px);
+      border:1px solid rgba(127,95,94,.12);
+    }
+
+    .hero-overlay p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:.98rem;
+    }
+
+    section{padding:18px 0 28px}
+    .section-title{
+      margin:0 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      letter-spacing:-.02em;
+    }
+
+    .sub{
+      color:var(--muted);
+      margin:0 0 22px;
+      line-height:1.7;
+      max-width:70ch;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:18px;
+    }
+
+    .card{
+      background:var(--card);
+      border:1px solid rgba(127,95,94,.12);
+      border-radius:var(--radius);
+      box-shadow:0 14px 40px rgba(67,44,44,.06);
+      padding:24px;
+      backdrop-filter: blur(14px);
+    }
+
+    .card h3{
+      margin:0 0 10px;
+      font-size:1.1rem;
+    }
+
+    .card p{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .services{
+      display:grid;
+      grid-template-columns:repeat(2, 1fr);
+      gap:18px;
+    }
+
+    .service-item{
+      display:flex; gap:16px; align-items:flex-start;
+      padding:22px;
+      background:rgba(255,255,255,.68);
+      border:1px solid rgba(127,95,94,.12);
+      border-radius:22px;
+    }
+
+    .icon{
+      width:46px; height:46px; flex:0 0 46px;
+      border-radius:14px;
+      display:grid; place-items:center;
+      background:linear-gradient(135deg, rgba(159,124,122,.16), rgba(184,154,106,.18));
+      color:var(--primary-dark);
+      font-size:1.2rem;
+    }
+
+    .service-item h3{margin:0 0 6px}
+    .service-item p{margin:0; color:var(--muted); line-height:1.7}
+
+    .contact-wrap{
+      display:grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap:18px;
+      align-items:start;
+    }
+
+    .contact-box{
+      background:linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.58));
+      border:1px solid rgba(127,95,94,.12);
+      border-radius:32px;
+      box-shadow: var(--shadow);
+      padding:26px;
+      backdrop-filter: blur(14px);
+    }
+
+    .contact-box .line{
+      height:1px;
+      background:rgba(127,95,94,.12);
+      margin:18px 0;
+    }
+
+    .contact-info{
+      display:grid;
+      gap:12px;
+      color:var(--muted);
+      line-height:1.7;
+    }
+
+    .contact-info strong{color:var(--text)}
+    form{
+      display:grid;
+      gap:14px;
+    }
+
+    .field-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    label{
+      display:block;
+      font-size:.92rem;
+      font-weight:700;
+      margin:0 0 7px;
+      color:var(--primary-dark);
+    }
+
+    input, select, textarea{
+      width:100%;
+      border:1px solid rgba(127,95,94,.18);
+      background:rgba(255,255,255,.85);
+      border-radius:16px;
+      padding:14px 15px;
+      font:inherit;
+      color:var(--text);
+      outline:none;
+      transition:.2s ease;
+    }
+
+    textarea{min-height:140px; resize:vertical}
+    input:focus, select:focus, textarea:focus{
+      border-color:rgba(159,124,122,.8);
+      box-shadow:0 0 0 4px rgba(159,124,122,.12);
+    }
+
+    .checkbox{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      color:var(--muted);
+      font-size:.95rem;
+      line-height:1.6;
+    }
+
+    .checkbox input{width:auto; margin-top:4px}
+
+    footer{
+      padding:30px 0 42px;
+      color:var(--muted);
+      text-align:center;
+      font-size:.95rem;
+    }
+
+    [data-lang]{display:none}
+    [data-lang].active{display:block}
+    .inline{display:inline}
+
+    @media (max-width: 980px){
+      .hero-grid, .contact-wrap, .grid-3, .services{grid-template-columns:1fr}
+      .hero-card, .hero-card img{min-height:420px}
+      .field-grid{grid-template-columns:1fr}
+    }
+
+    @media (max-width: 640px){
+      .nav{flex-wrap:wrap}
+      .nav-links{gap:12px}
+      .hero{padding-top:34px}
+      .card, .contact-box{padding:20px}
+      .hero-card img{min-height:360px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <strong>ConsulterCaroline</strong>
+        <span>
+          <span data-lang="en" class="active">Professional nutrition services</span>
+          <span data-lang="fr">Services professionnels en nutrition</span>
+        </span>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">
+          <span data-lang="en" class="active">About</span>
+          <span data-lang="fr">À propos</span>
+        </a>
+        <a href="#services">
+          <span data-lang="en" class="active">Services</span>
+          <span data-lang="fr">Services</span>
+        </a>
+        <a href="#contact">
+          <span data-lang="en" class="active">Contact</span>
+          <span data-lang="fr">Contact</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" id="btn-en" class="active">EN</button>
+          <button type="button" id="btn-fr">FR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span>✦</span>
+            <span data-lang="en" class="active">Personalized nutrition guidance</span>
+            <span data-lang="fr">Accompagnement nutritionnel personnalisé</span>
+          </div>
+
+          <h1>
+            <span data-lang="en" class="active">Elevated nutrition care with a calm, feminine touch.</span>
+            <span data-lang="fr">Une approche nutritionnelle raffinée, douce et professionnelle.</span>
+          </h1>
+
+          <p class="lead">
+            <span data-lang="en" class="active">
+              ConsulterCaroline offers bilingual nutrition services designed to help you feel supported, informed, and confident in your health journey.
+            </span>
+            <span data-lang="fr">
+              ConsulterCaroline offre des services de nutrition bilingues pour vous accompagner avec clarté, confiance et bienveillance dans votre démarche santé.
+            </span>
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#contact">
+              <span data-lang="en" class="active">Book a consultation</span>
+              <span data-lang="fr">Réserver une consultation</span>
+            </a>
+            <a class="btn btn-secondary" href="#services">
+              <span data-lang="en" class="active">View services</span>
+              <span data-lang="fr">Voir les services</span>
+            </a>
+          </div>
+
+          <div class="meta">
+            <span data-lang="en" class="active">Online or in-person</span>
+            <span data-lang="fr">En ligne ou en personne</span>
+            <span data-lang="en" class="active">English & French</span>
+            <span data-lang="fr">Anglais et français</span>
+            <span data-lang="en" class="active">Private contact form</span>
+            <span data-lang="fr">Formulaire confidentiel</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img
+            src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1400&q=80"
+            alt="Elegant nutrition consultation workspace with soft natural light"
+          />
+          <div class="hero-overlay">
+            <p>
+              <span data-lang="en" class="active">
+                A premium visual style inspired by soft neutrals, warm beige tones, and polished modern wellness branding.
+              </span>
+              <span data-lang="fr">
+                Une identité visuelle premium inspirée des tons neutres, beiges chaleureux et de l’univers bien-être haut de gamme.
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <h2 class="section-title">
+          <span data-lang="en" class="active">About Caroline</span>
+          <span data-lang="fr">À propos de Caroline</span>
+        </h2>
+        <p class="sub">
+          <span data-lang="en" class="active">
+            This website is designed to present Caroline as a trusted, sophisticated nutrition professional with a warm and approachable presence.
+          </span>
+          <span data-lang="fr">
+            Ce site présente Caroline comme une professionnelle de confiance, à la fois chaleureuse, élégante et hautement professionnelle.
+          </span>
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>
+              <span data-lang="en" class="active">Professional</span>
+              <span data-lang="fr">Professionnelle</span>
+            </h3>
+            <p>
+              <span data-lang="en" class="active">Clear expertise, structured guidance, and a polished client experience from first contact to follow-up.</span>
+              <span data-lang="fr">Expertise claire, accompagnement structuré et expérience client soignée du premier contact au suivi.</span>
+            </p>
+          </div>
+          <div class="card">
+            <h3>
+              <span data-lang="en" class="active">Bilingual</span>
+              <span data-lang="fr">Bilingue</span>
+            </h3>
+            <p>
+              <span data-lang="en" class="active">A seamless English and French experience so clients can communicate comfortably in their preferred language.</span>
+              <span data-lang="fr">Une expérience fluide en français et en anglais pour communiquer dans la langue de son choix.</span>
+            </p>
+          </div>
+          <div class="card">
+            <h3>
+              <span data-lang="en" class="active">Premium</span>
+              <span data-lang="fr">Haut de gamme</span>
+            </h3>
+            <p>
+              <span data-lang="en" class="active">Soft luxury aesthetics with elegant spacing, refined typography, and a trustworthy health-focused feel.</span>
+              <span data-lang="fr">Une esthétique douce et luxueuse avec typographie raffinée, espacement élégant et ambiance santé rassurante.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <h2 class="section-title">
+          <span data-lang="en" class="active">Services</span>
+          <span data-lang="fr">Services</span>
+        </h2>
+        <p class="sub">
+          <span data-lang="en" class="active">You can edit these service blocks to match your exact offers, rates, and specialties.</span>
+          <span data-lang="fr">Vous pouvez modifier ces blocs selon vos offres, tarifs et spécialités exacts.</span>
+        </p>
+
+        <div class="services">
+          <div class="service-item">
+            <div class="icon">01</div>
+            <div>
+              <h3>
+                <span data-lang="en" class="active">Initial consultation</span>
+                <span data-lang="fr">Consultation initiale</span>
+              </h3>
+              <p>
+                <span data-lang="en" class="active">A full assessment of your goals, habits, concerns, and lifestyle with a personalized plan to begin.</span>
+                <span data-lang="fr">Évaluation complète de vos objectifs, habitudes et besoins, suivie d’un plan personnalisé pour commencer.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="icon">02</div>
+            <div>
+              <h3>
+                <span data-lang="en" class="active">Follow-up sessions</span>
+                <span data-lang="fr">Suivis</span>
+              </h3>
+              <p>
+                <span data-lang="en" class="active">Ongoing support to track progress, adjust recommendations, and keep momentum strong.</span>
+                <span data-lang="fr">Un accompagnement continu pour suivre vos progrès, ajuster les recommandations et maintenir l’élan.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="icon">03</div>
+            <div>
+              <h3>
+                <span data-lang="en" class="active">Meal planning</span>
+                <span data-lang="fr">Planification des repas</span>
+              </h3>
+              <p>
+                <span data-lang="en" class="active">Practical, realistic meal strategies tailored to your schedule, preferences, and nutrition needs.</span>
+                <span data-lang="fr">Des stratégies de repas pratiques et réalistes, adaptées à votre horaire, vos préférences et vos besoins.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="service-item">
+            <div class="icon">04</div>
+            <div>
+              <h3>
+                <span data-lang="en" class="active">Corporate or wellness packages</span>
+                <span data-lang="fr">Forfaits entreprise ou bien-être</span>
+              </h3>
+              <p>
+                <span data-lang="en" class="active">Premium options for teams, events, or clients looking for elevated nutrition education.</span>
+                <span data-lang="fr">Des options premium pour les équipes, événements ou clients souhaitant une éducation nutritionnelle haut de gamme.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2 class="section-title">
+          <span data-lang="en" class="active">Contact me</span>
+          <span data-lang="fr">Me contacter</span>
+        </h2>
+        <p class="sub">
+          <span data-lang="en" class="active">Clients can use this form to ask questions or request an appointment.</span>
+          <span data-lang="fr">Les clients peuvent utiliser ce formulaire pour poser une question ou demander un rendez-vous.</span>
+        </p>
+
+        <div class="contact-wrap">
+          <div class="contact-box">
+            <h3 style="margin-top:0">
+              <span data-lang="en" class="active">Practice details</span>
+              <span data-lang="fr">Coordonnées</span>
+            </h3>
+            <div class="contact-info">
+              <div><strong>Email:</strong> hello@consultercaroline.com</div>
+              <div><strong>Phone:</strong> +1 (000) 123-4567</div>
+              <div><strong>Location:</strong> Mont-Saint-Hilaire, Québec</div>
+              <div><strong>Hours:</strong> Monday to Friday, by appointment</div>
+            </div>
+            <div class="line"></div>
+            <p style="margin:0; color:var(--muted); line-height:1.7;">
+              <span data-lang="en" class="active">
+                This premium contact section is ideal for a private intake message or appointment request.
+              </span>
+              <span data-lang="fr">
+                Cette section de contact premium convient parfaitement pour une demande de rendez-vous ou un message confidentiel.
+              </span>
+            </p>
+          </div>
+
+          <div class="contact-box">
+            <form>
+              <div class="field-grid">
+                <div>
+                  <label for="name">
+                    <span data-lang="en" class="active">Full name</span>
+                    <span data-lang="fr">Nom complet</span>
+                  </label>
+                  <input id="name" name="name" type="text" placeholder="Caroline Martin" />
+                </div>
+                <div>
+                  <label for="email">
+                    <span data-lang="en" class="active">Email address</span>
+                    <span data-lang="fr">Adresse courriel</span>
+                  </label>
+                  <input id="email" name="email" type="email" placeholder="you@example.com" />
+                </div>
+              </div>
+
+              <div class="field-grid">
+                <div>
+                  <label for="phone">
+                    <span data-lang="en" class="active">Phone number</span>
+                    <span data-lang="fr">Numéro de téléphone</span>
+                  </label>
+                  <input id="phone" name="phone" type="tel" placeholder="+1 514 000 0000" />
+                </div>
+                <div>
+                  <label for="service">
+                    <span data-lang="en" class="active">Service requested</span>
+                    <span data-lang="fr">Service demandé</span>
+                  </label>
+                  <select id="service" name="service">
+                    <option value="">
+                      <span data-lang="en" class="active">Select one</span>
+                      <span data-lang="fr">Choisir</span>
+                    </option>
+                    <option>
+                      <span data-lang="en" class="active">Initial consultation</span>
+                      <span data-lang="fr">Consultation initiale</span>
+                    </option>
+                    <option>
+                      <span data-lang="en" class="active">Follow-up session</span>
+                      <span data-lang="fr">Suivi</span>
+                    </option>
+                    <option>
+                      <span data-lang="en" class="active">Meal planning</span>
+                      <span data-lang="fr">Planification des repas</span>
+                    </option>
+                    <option>
+                      <span data-lang="en" class="active">General question</span>
+                      <span data-lang="fr">Question générale</span>
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-grid">
+                <div>
+                  <label for="date">
+                    <span data-lang="en" class="active">Preferred date</span>
+                    <span data-lang="fr">Date souhaitée</span>
+                  </label>
+                  <input id="date" name="date" type="date" />
+                </div>
+                <div>
+                  <label for="time">
+                    <span data-lang="en" class="active">Preferred time</span>
+                    <span data-lang="fr">Heure souhaitée</span>
+                  </label>
+                  <input id="time" name="time" type="time" />
+                </div>
+              </div>
+
+              <div>
+                <label for="message">
+                  <span data-lang="en" class="active">Your message</span>
+                  <span data-lang="fr">Votre message</span>
+                </label>
+                <textarea id="message" name="message" placeholder="Tell us a little about your goals or questions..."></textarea>
+              </div>
+
+              <div class="checkbox">
+                <input id="consent" type="checkbox" />
+                <label for="consent" style="margin:0; font-weight:500; color:var(--muted);">
+                  <span data-lang="en" class="active">
+                    I agree to be contacted regarding my inquiry and understand this form is for general appointment requests.
+                  </span>
+                  <span data-lang="fr">
+                    J’accepte d’être contacté(e) au sujet de ma demande et comprends que ce formulaire sert aux demandes générales de rendez-vous.
+                  </span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%; margin-top:4px;">
+                <span data-lang="en" class="active">Send request</span>
+                <span data-lang="fr">Envoyer la demande</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span data-lang="en" class="active">© 2026 ConsulterCaroline. All rights reserved.</span>
+      <span data-lang="fr">© 2026 ConsulterCaroline. Tous droits réservés.</span>
+    </div>
+  </footer>
+
+  <script>
+    const enBtn = document.getElementById('btn-en');
+    const frBtn = document.getElementById('btn-fr');
+    const langNodes = document.querySelectorAll('[data-lang]');
+
+    function setLang(lang){
+      langNodes.forEach(node => {
+        node.classList.toggle('active', node.getAttribute('data-lang') === lang);
+      });
+      enBtn.classList.toggle('active', lang === 'en');
+      frBtn.classList.toggle('active', lang === 'fr');
+      document.documentElement.lang = lang;
+    }
+
+    enBtn.addEventListener('click', () => setLang('en'));
+    frBtn.addEventListener('click', () => setLang('fr'));
+    setLang('en');
+  </script>
+</body>
+</html>
